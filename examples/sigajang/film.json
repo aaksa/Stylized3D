@@ -1,0 +1,215 @@
+{
+ "title": "Sigajang Laleng Lipa (Roblox film -> painterly MAGI-2)",
+ "source": "../../../out/sigajang_laleng_lipa_r4.mp4",
+ "shots": "shots.json",
+ "windows": "scene_windows.json",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "audio": "../../../out/mix.wav",
+ "captions": "../../../out/captions.ass",
+ "fonts": "../../../fonts",
+ "logo": {
+  "path": "../../../split_cpp/renoise_logo_white.png",
+  "height": 52,
+  "x": "W-w-40",
+  "y": 150
+ },
+ "placeholder_vf": "delogo=x=90:y=1296:w=900:h=90",
+ "magi": {
+  "model": "magi-2",
+  "ratio": "9:16",
+  "slug": "sigajang",
+  "credits_per_second": 11
+ },
+ "lint_avoid": [
+  "tube",
+  "arena",
+  "tunnel"
+ ],
+ "cast": {
+  "RAKA": {
+   "ref": "task:678281",
+   "role": "Raka's clean cast sheet: face, black songkok with gold band, black jas tutup"
+  },
+  "DAENG": {
+   "ref": "task:678282",
+   "role": "Daeng's clean cast sheet: face, red passapu, red jas tutup"
+  },
+  "SARI": {
+   "ref": "material:904632",
+   "role": "Sari's sheet: green hijab, gold crown and necklace"
+  },
+  "BADIK": {
+   "ref": "material:904633",
+   "role": "the one badik design: damascus steel, gold collar ring, wooden pistol grip"
+  },
+  "LOOK": {
+   "ref": "material:895667",
+   "role": "the look sample: painting style, village world, costumes, mood (not poses)"
+  },
+  "LOOK_RH": {
+   "ref": "task:680947",
+   "role": "the look sample repainted: badik in Daeng's right hand, left hand empty"
+  },
+  "LOOK_SC01": {
+   "ref": "material:908448",
+   "role": "a crop of approved SC01, above the knives: look continuity"
+  },
+  "DRUMMER": {
+   "ref": "task:652664",
+   "role": "the village elder drummer"
+  }
+ },
+ "scenes": [
+  {
+   "name": "SC01a",
+   "t0": 0.0,
+   "t1": 4.0,
+   "clip": "SC01/hook/take_hook4_681301.mp4",
+   "prompt": "SC01/hook/prompt_sc01_hook_v4.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "BADIK",
+    "LOOK_RH"
+   ]
+  },
+  {
+   "name": "SC01b",
+   "t0": 4.0,
+   "t1": 13.033,
+   "clip": "SC01/take_sc01v4_679588.mp4",
+   "offset": 4.0,
+   "prompt": "SC01/prompt_sc01_v4.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "BADIK",
+    "LOOK"
+   ]
+  },
+  {
+   "name": "SC02",
+   "t0": 13.033,
+   "t1": 19.2,
+   "clip": "SC02/take_sc02_680066.mp4",
+   "prompt": "SC02/prompt_SC02_v1.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "SARI",
+    "BADIK",
+    "LOOK"
+   ]
+  },
+  {
+   "name": "SC03",
+   "t0": 19.2,
+   "t1": 25.9,
+   "clip": "SC03/take_sc03_680067.mp4",
+   "prompt": "SC03/prompt_SC03_v1.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "BADIK",
+    "LOOK"
+   ]
+  },
+  {
+   "name": "SC04",
+   "t0": 25.9,
+   "t1": 46.367,
+   "clip": "SC04/take_sc04_680068.mp4",
+   "prompt": "SC04/prompt_SC04_v1.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "BADIK",
+    "LOOK"
+   ]
+  },
+  {
+   "name": "SC05",
+   "t0": 46.367,
+   "t1": 53.1,
+   "clip": "SC05/take_sc05v4_680509.mp4",
+   "prompt": "SC05/prompt_SC05_v4.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "LOOK_SC01"
+   ]
+  },
+  {
+   "name": "SC06",
+   "t0": 53.1,
+   "t1": 63.333,
+   "clip": "../s15/v5/take_v5_678316.mp4",
+   "prompt": "../s15/v5/prompt_v5.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "SARI",
+    "BADIK",
+    "LOOK",
+    "DRUMMER"
+   ]
+  },
+  {
+   "name": "SC07",
+   "t0": 63.333,
+   "t1": 77.133,
+   "clip": "SC07/take_sc07_680095.mp4",
+   "prompt": "SC07/prompt_SC07_v1.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "SARI",
+    "BADIK",
+    "LOOK"
+   ]
+  },
+  {
+   "name": "SC08",
+   "t0": 77.133,
+   "t1": 83.733,
+   "clip": "SC08/take_sc08_680096.mp4",
+   "prompt": "SC08/prompt_SC08_v1.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "SARI",
+    "BADIK",
+    "LOOK"
+   ]
+  },
+  {
+   "name": "SC09",
+   "t0": 83.733,
+   "t1": 94.667,
+   "clip": "SC09/take_sc09_680097.mp4",
+   "prompt": "SC09/prompt_SC09_v1.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "LOOK"
+   ]
+  },
+  {
+   "name": "SC10",
+   "t0": 94.667,
+   "t1": 108.333,
+   "clip": "SC10/take_sc10_680098.mp4",
+   "prompt": "SC10/prompt_SC10_v1.md",
+   "refs": [
+    "RAKA",
+    "DAENG",
+    "BADIK",
+    "LOOK"
+   ]
+  }
+ ]
+}
