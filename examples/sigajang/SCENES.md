@@ -27,8 +27,7 @@
 | SC09 Pesse | 83.7–94.7 | "…harga diri bukan segalanya… Pesse… jangan sampai kita merasa menang, sementara orang lain harus menderita." | Dawn: the two sit side by side on the sand; Daeng binds Raka's hand with a strip of cloth; they share a look (shots 47–49) | pale dawn | 11 s | 121 |
 | SC10 The question | 94.7–108.3 | "Inilah Sigajang Laleng Lipa… Kalau kamu jadi Daeng, apakah kamu bisa menghentikan pertarungan demi menyelamatkan sahabatmu?" | A wide dawn beach, the village waking; the two friends walk away along the shore, the sarong folded over Daeng's shoulder (shots 50–52) | dawn into morning | 14 s | 154 |
 
-**Total:** 9 new clips, 99 s, **1,089 credits** (one take each), against a balance of 1,853. That leaves about 760 for
-retakes.
+**Total:** 9 new clips, 99 s, **1,089 credits** (one take each).
 
 **Assembly:** the clips are cut to the exact scene lengths and laid over `mix.wav`, the film's captions are burned in
 again, and the Renoise logo is added. The output is 1080 × 1920, 30 fps, 108 s.
