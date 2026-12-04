@@ -1,6 +1,6 @@
 ---
 name: stylized3d
-description: Remake a blocky or rough animation (a Roblox film, a voxel scene, a CozyClay or Blender previs) as a stylized-3D film of believable people, such as a moving oil painting. The story, shot order, timing, voice-over and captions stay. It is text-first. MAGI-2 on Renoise gets only character sheets, the hero prop and one look sample. Each source scene is written as shot-by-shot text, raised into an elevated, culturally and physically true scene description, then turned into a sectioned prompt. Each take is checked against the source (motion, frozen spans, props frame by frame), and the film is assembled over its own soundtrack. Use it whenever the user wants to remake, restyle, "recreate with AI" or make cinematic a Roblox or previs animation with MAGI or another AI video model, mentions cast sheets plus a look sample, scenes as text, elevated scene descriptions or "build all the scenes", or needs AI fight scenes that stop looking frozen or keep a weapon or garment consistent.
+description: Remake a blocky or rough animation (a Roblox film, a voxel scene, a CozyClay or Blender previs) as a stylized-3D film of believable people, such as a moving oil painting. The intended source is a finished 3D film made in Meshy (Meshy Agent), where the cast, props, sets and all the cinematography (shots, camera, staging, timing) are already decided; this skill transfers that film to text and MAGI rebuilds it in a new style. The story, shot order, timing, voice-over and captions stay. It is text-first. MAGI-2 on Renoise gets only character sheets, the hero prop and one look sample. Each source scene is written as shot-by-shot text, raised into an elevated, culturally and physically true scene description, then turned into a sectioned prompt. Each take is checked against the source (motion, frozen spans, props frame by frame), and the film is assembled over its own soundtrack. Use it whenever the user wants to remake, restyle, "recreate with AI" or make cinematic a Roblox or previs animation with MAGI or another AI video model, mentions cast sheets plus a look sample, scenes as text, elevated scene descriptions or "build all the scenes", or needs AI fight scenes that stop looking frozen or keep a weapon or garment consistent.
 ---
 
 # Stylized3D: a blocky animation into a stylized-3D film, text-first
@@ -18,18 +18,33 @@ remade as a moving oil painting in 11 MAGI-2 clips (`examples/sigajang/`). These
 
 Images lock *who* and *what it looks like*. The text carries *what happens*.
 
+**The film is made in Meshy first.** The intended input is a complete 3D film made with Meshy (Meshy Agent): the cast,
+the props, the sets and all the cinematography (shots, framing, camera moves, blocking, light, cuts), timed to its
+voice-over and music. Once that film is finished, this skill transfers it to text and MAGI repaints it. Nothing is
+re-decided after the Meshy film: if a shot, a camera move or a piece of timing should change, change it in Meshy and
+re-export, then re-run the scenes it touches.
+
 ## The pipeline
 
 ```
-source.mp4 ─► 1 ANALYSE ─► 2 SOURCE AS TEXT ─► 3 LOCKED REFS ─► 4 ELEVATE ─► 5 PROMPT ─► 6 GENERATE ─► 7 QA ─► 8 ASSEMBLE
-              shots.json   source/SCxx.md      cast + prop +    SCxx_       prompt_    take_*.mp4    qa_*.json   film.mp4
-              windows.json                     look sample      ELEVATED.md SCxx_v1.md               audit sheet
+0 MESHY FILM ─► source.mp4 ─► 1 ANALYSE ─► 2 SOURCE AS TEXT ─► 3 LOCKED REFS ─► 4 ELEVATE ─► 5 PROMPT ─► 6 GENERATE ─► 7 QA ─► 8 ASSEMBLE
+                            shots.json   source/SCxx.md      cast + prop +    SCxx_       prompt_    take_*.mp4    qa_*.json   film.mp4
+                            windows.json                     look sample      ELEVATED.md SCxx_v1.md               audit sheet
 ```
 
 One run folder per film, with a `film.json` (copy `templates/film.json`) holding the source, the soundtrack, the captions,
 the cast refs and one entry per scene: its window, its prompt, its refs and its chosen take. Every script reads it, so a
 retake is one line changed and one command re-run. All scripts are in `scripts/` and run as `python3.11 -I scripts/X.py`.
 They need ffmpeg and a Python 3.9+ with numpy (`install.sh` says which one).
+
+### 0 · Make the film in Meshy (before this skill)
+If the user has no finished film yet, help them make one in Meshy first:
+- **Cast, props and sets** with Meshy Agent: one model per character (rigged and animated), the hero prop, the places.
+- **All the cinematography in 3D:** each shot's framing and lens, the camera moves, where every character stands and
+  moves, the light and the cuts.
+- **Timing:** every action on its word of the voice-over and its beat of the music; captions from the voice-over.
+- **Export** the finished film (`source.mp4`) with its soundtrack and caption word timings. This is the director's cut
+  that every later step follows.
 
 ### 1 · Analyse the source
 - `analyze_source.py SOURCE.mp4 RUN/` → `shots.json` (cuts, motion, key frames) and `contact.jpg`.

@@ -7,10 +7,38 @@ as a Roblox film, a voxel scene, a CozyClay previs or a Blender playblast. It re
 an AI video model (MAGI-2 on Renoise) in a chosen look, here a moving oil painting. The remake keeps the source's shot
 order, its timing to the frame, its voice-over, its music and its captions.
 
+The intended way to work: **make the whole film in [Meshy](https://www.meshy.ai) first**, then use Stylized3D to turn the
+finished film into text and remake it with MAGI-2.
+
 ![Roblox source above, the Stylized3D remake below, at the same film time](docs/images/before_after.jpg)
 
 *The example film is a 108-second Roblox story about the Bugis duel Sigajang Laleng Lipa. Each column shows the same
 moment of the film. The voice-over and captions are the original ones; only the picture changed.*
+
+---
+
+## Start in Meshy: finish the film before any AI video model sees it
+
+Every creative decision is made in 3D, where it is cheap to try and easy to change. With Meshy (Meshy Agent) you make:
+- **the cast:** every character, modelled, rigged and animated;
+- **the props and the sets:** the hero prop, the places, the crowd;
+- **all the cinematography:** the shots, the framing, the camera moves, the blocking of every character, the light and
+  the cuts;
+- **the timing:** every action placed on the voice-over and the music.
+
+When the Meshy film is complete (picture, voice-over, music and captions), it is the director's cut. Stylized3D then
+transfers it to text, scene by scene and shot by shot, and MAGI-2 rebuilds the picture in a new style from that text.
+Nothing is re-decided at that point: the story, the camera, the staging and the timing all come from the Meshy film.
+
+```mermaid
+flowchart LR
+  M[Meshy<br/>cast, props, sets,<br/>camera, staging, timing] --> F[Finished 3D film<br/>+ VO, music, captions]
+  F --> T[Stylized3D<br/>the film as text]
+  T --> G[MAGI-2<br/>the same film,<br/>new style]
+```
+
+*The example film was made this way: a Roblox-style 3D film whose cast and props were made with Meshy Agent, finished
+with its narration, then read scene by scene and remade as a moving oil painting.*
 
 ---
 
@@ -51,7 +79,8 @@ percentage of the Roblox source's, measured with `qa_take.py`.*
 
 ```mermaid
 flowchart LR
-  A[Source animation<br/>+ soundtrack + captions] --> B[1 Analyse<br/>cuts, motion, scenes]
+  M[0 Make the film in Meshy<br/>cast, props, camera, timing] --> A
+  A[Finished 3D film<br/>+ soundtrack + captions] --> B[1 Analyse<br/>cuts, motion, scenes]
   B --> C[2 Source as text<br/>shot by shot]
   C --> E[4 Elevate<br/>real bodies, cloth, culture, light]
   R[3 Locked refs<br/>cast sheets, prop, look sample] --> F
@@ -62,6 +91,9 @@ flowchart LR
   H --> I[8 Assemble<br/>over the original soundtrack]
 ```
 
+0. **Make the film in Meshy.** Build the cast, props and sets with Meshy Agent and direct the whole film in 3D:
+   shots, camera, blocking, light and timing to the voice-over. Finish it with its soundtrack and captions. Everything
+   after this step only transfers that film to text and repaints it.
 1. **Analyse the source.** `analyze_source.py` finds every cut and measures motion. `scene_windows.py` groups the
    shots into story scenes, each with its exact window and the narration spoken over it. Each scene becomes one AI
    clip, exactly as long as its window.
@@ -115,6 +147,7 @@ links the folder to `~/.claude/skills/stylized3d`. Nothing is downloaded.
 ## Use
 
 Ask in plain words, for example:
+- "I finished my film in Meshy. Turn it into text and remake it with MAGI."
 - "Remake my Roblox film as a painterly AI film."
 - "Turn these scenes into text and build them with MAGI."
 - "The AI fight looks frozen. Make it alive."
